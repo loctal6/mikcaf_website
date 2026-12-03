@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MikCaf — From Bengaluru to the World</title>
-<meta name="description" content="Mumbai's street food. Gujarat's flavours. Bengaluru's new favourite café. MikCaf — one beginning, many destinations, endless flavours.">
+<meta name="description" content="Mumbai and Gujarat street foods in Bengaluru. MikCaf — fresh favourites, warm hospitality and a place to feel at home.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
@@ -206,6 +206,13 @@
   .tile p{font-size:13px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
   .tiles .tile:nth-child(even){margin-top:clamp(20px,4vw,56px)}
   @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles .tile:nth-child(even){margin-top:0}}
+  .full-menu{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .4s ease,margin .4s ease}
+  .full-menu.is-open{max-height:2400px;opacity:1;margin-top:48px}
+  .full-menu h3{font-size:20px;color:var(--navy);margin:24px 0 8px;border-bottom:1px solid var(--gold);padding-bottom:8px}
+  .menu-items{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+  .menu-items li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(179,135,95,.2);font-size:15px}
+  .menu-items b{white-space:nowrap;color:var(--navy);font-weight:600}
+  @media(max-width:600px){.menu-items{grid-template-columns:1fr}}
 
   /* ============ VISION (navy) ============ */
   .vision{background:var(--navy);color:var(--cream);overflow:hidden}
@@ -345,7 +352,7 @@
     <div class="b1">where our journey <em>begins</em></div>
     <div class="b2"><img src="assets/logo.png" alt="MikCaf logo"></div>
     <div class="b3">
-      <p><b>Mumbai's street food. Gujarat's flavours.</b> Bengaluru's new favourite café.</p>
+      <p><b>Mumbai and Gujarat street foods.</b> Bengaluru's new favourite café.</p>
       <div class="btns">
         <a class="btn" href="#menu"><span>Explore the menu</span></a>
         <a class="btn ghost" href="#story"><span>Our story</span></a>
@@ -364,7 +371,7 @@
 
 <!-- ================= STORY ================= -->
 <section class="sec" id="story" style="background:linear-gradient(var(--cream),#F3E7D6);overflow:hidden">
-  <h2 class="statement rv">mumbai's street food. gujarat's flavours.<br><span class="script">bengaluru's new favourite café.</span></h2>
+  <h2 class="statement rv">mumbai and gujarat street foods<br><span class="script">bengaluru's new favourite café.</span></h2>
 
   <div class="feature">
     <div class="img rv">
@@ -397,7 +404,14 @@
       <a class="tile rv d2" href="#"><div class="a"><img src="assets/falooda_.jpg" alt="MikCaf falooda"></div><h3>shakes &amp; faloodas</h3><p>Cool &amp; indulgent</p></a>
       <a class="tile rv d3" href="#"><div class="a"><img src="assets/ice_cream.jpg" alt="MikCaf ice cream"></div><h3>ice creams</h3><p>Sweet endings</p></a>
     </div>
-    <div style="text-align:center;margin-top:56px"><a class="btn" href="#"><span>View full menu</span></a></div>
+    <div style="text-align:center;margin-top:56px"><button class="btn" id="full-menu-toggle" type="button" aria-expanded="false" aria-controls="full-menu"><span>View full menu</span></button></div>
+    <div class="full-menu" id="full-menu" aria-hidden="true">
+      <h3>Mumbai Special Taloooda</h3><ul class="menu-items"><li><span>Classic Rose</span><b>145</b></li><li><span>Kesar Malai</span><b>160</b></li><li><span>Butterscotch</span><b>140</b></li><li><span>Belgium Chocolate</span><b>150</b></li></ul>
+      <h3>MikCaf Special Coolers</h3><ul class="menu-items"><li><span>Classic Cold Cocoa</span><b>70</b></li><li><span>Cold Cocoa with Vanilla Ice Cream</span><b>90</b></li></ul>
+      <h3>Mumbai Sandwiches</h3><ul class="menu-items"><li><span>Mumbai Classic Plain Veg</span><b>70</b></li><li><span>Veg Toast</span><b>80</b></li><li><span>Mumbai Classic Masala Toast</span><b>100</b></li><li><span>Masala Cheese Toast</span><b>110</b></li><li><span>Cheese Chutney Toast</span><b>90</b></li><li><span>Chocolate Plain Toast</span><b>75</b></li><li><span>Chocolate Toast</span><b>80</b></li></ul>
+      <h3>Mumbai Grilled Sandwiches</h3><ul class="menu-items"><li><span>Classic Mumbai Masala Grill</span><b>140</b></li><li><span>Masala Cheese Grilled</span><b>150</b></li><li><span>Smoky Tandoori Paneer Grill</span><b>165</b></li><li><span>Cheesy Pizza Burst Grill</span><b>175</b></li></ul>
+      <h3>Mumbai Classics</h3><ul class="menu-items"><li><span>Butter Vada Pav</span><b>70</b></li><li><span>Extra Pav (2 pieces)</span><b>30</b></li><li><span>Extra Butter</span><b>10</b></li><li><span>Extra Cheese</span><b>25</b></li></ul>
+    </div>
   </div>
 </section>
 
@@ -440,7 +454,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="portrait rv">
-        <img src="assets/MikCaf Café Owner Portrait.png" alt="MikCaf café owner Anamika Desai">
+        <img src="assets/Editing_older_woman_portrait_2161b542_2K.png" alt="MikCaf café owner Anamika Desai">
       </div>
       <div>
         <span class="eyebrow rv">Chef-led · Founder-created · Passionately prepared</span>
@@ -510,6 +524,9 @@
 </footer>
 
 <script>
+  const menuToggle=document.getElementById('full-menu-toggle');
+  const fullMenu=document.getElementById('full-menu');
+  menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',open);fullMenu.setAttribute('aria-hidden',!open);fullMenu.classList.toggle('is-open',open);menuToggle.querySelector('span').textContent=open?'Hide full menu':'View full menu';if(open)setTimeout(()=>fullMenu.scrollIntoView({behavior:'smooth',block:'nearest'}),80)});
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var intro = document.getElementById('intro');
